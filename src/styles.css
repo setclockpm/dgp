@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap');
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
@@ -6,6 +8,14 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-md: 64rem; /* 1024px */
+  --breakpoint-lg: 80rem; /* 1280px */
+  --breakpoint-xl: 96rem; /* 1536px */
+  --breakpoint-2xl: 112rem; /* 1792px */
+  --breakpoint-3xl: 128rem; /* 2048px */
+}
 
 :root {
   --sea-ink: #173a40;
@@ -24,6 +34,7 @@
   --header-bg: rgba(251, 255, 248, 0.84);
   --chip-bg: rgba(255, 255, 255, 0.8);
   --chip-line: rgba(47, 106, 74, 0.18);
+  --link-color: var(--lagoon-deep);
   --link-bg-hover: rgba(255, 255, 255, 0.9);
   --hero-a: rgba(79, 184, 178, 0.36);
   --hero-b: rgba(47, 106, 74, 0.2);
@@ -64,19 +75,22 @@
 }
 
 .dark {
-  --sea-ink: #d7ece8;
-  --sea-ink-soft: #afcdc8;
-  --lagoon: #60d7cf;
-  --lagoon-deep: #8de5db;
-  --palm: #6ec89a;
-  --sand: #0f1a1e;
-  --foam: #101d22;
+  --cosmo-light-blue: oklch(0.714 0.16 289.356); /* 250 100% 78% */
+  --cosmo-blue: oklch(0.591 0.23 282.749); /* 248 100% 68% */
+  --cosmo-dark-blue: 249 85% 45%;
+  --cosmo-dark-grey: 234 43% 66%;
+  --cosmo-navy: 249 89% 38%;
+  --cosmo-gold: 40 94% 62%;
+  --cosmo-red: 337 100% 62%;
+  --cosmo-green: 147 78% 42%;
+  --cosmo-orange: 27 100% 65%;
+  --cosmo-seafoam: oklch(0.897 0.08 166.818); /* 155 68% 80% */
   --surface: rgba(16, 30, 34, 0.8);
   --surface-strong: rgba(15, 27, 31, 0.92);
   --line: rgba(141, 229, 219, 0.18);
   --inset-glint: rgba(194, 247, 238, 0.14);
   --kicker: #b8efe5;
-  --bg-base: #0a1418;
+  --bg-base: oklch(0.116 0.034 274.831);
   --header-bg: rgba(10, 20, 24, 0.8);
   --chip-bg: rgba(13, 28, 32, 0.9);
   --chip-line: rgba(141, 229, 219, 0.24);
@@ -84,25 +98,31 @@
   --hero-a: rgba(96, 215, 207, 0.18);
   --hero-b: rgba(110, 200, 154, 0.12);
 
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: oklch(0.116 0.0338 275);/* 236 70% 4%; */
+  --foreground: oklch(0.868767 0.070468 292.5101); /* 250 100% 90% */
+  --interior-background: oklch(0.1389 0.042 273.23); /* 234 69% 6% */
+  --interior-foreground: oklch(0.681 0.173 281.52);
+  --widget-background: oklch(0.681 0.173 281.52);
+  --widget-foreground: oklch(1 0 0);
+  --card: oklch(0.1876 0.0655 278.03); /* 240 55% 12% */
+  --card-foreground: oklch(0.895 0.0559 292.88);
+  --popover: oklch(0.17 0.058 278.743); /* 240 55% 10%; */
+  --popover-foreground: oklch(0.895 0.0559 292.88);
+  --primary: oklch(0.869 0.07 293);
+  --primary-foreground: oklch(0.156 0.053 273.108); /*234 69% 8% */
+  --secondary: oklch(0.266 0.115 282.129);
+  --secondary-foreground: oklch(0.895 0.0559 292.88);
+  --muted: oklch(0.231 0.062 280.453); /* 240 40% 16% */
+  --muted-foreground: oklch(0.714 0.082 287.93); /* 245 40% 72% */
+  --accent: oklch(0.294 0.13 281.593); /* 249 60% 26% */
+  --accent-foreground: oklch(0.935 0.034 293.368);
+  --destructive: oklch(0.521 0.181 26.183); /* 0 62.8% 45% */
+  --destructive-foreground: oklch(0.984 0.003 247.858); /* 210 40% 98% */
+  --border: oklch(0.312 0.092 283.494); /* 245 40% 26% */
+  --input: oklch(0.327 0.097 283.373); /* 245 40% 28% */
+  --ring: oklch(0.686 0.163 241.96); /* 200 100% 48% */
+  --link-color: var(--foam);
+
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -118,8 +138,9 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+
 @theme inline {
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -169,14 +190,15 @@ body,
 
 body {
   margin: 0;
-  color: var(--sea-ink);
+  /* color: var(--sea-ink); */
+  color: var(--primary);
   font-family: var(--font-sans);
   background-color: var(--bg-base);
   background:
     radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
     radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
     radial-gradient(720px 380px at 50% 115%, rgba(79, 184, 178, 0.1), transparent 68%),
-    linear-gradient(180deg, color-mix(in oklab, var(--sand) 68%, white) 0%, var(--foam) 44%, var(--bg-base) 100%);
+    linear-gradient(180deg, color-mix(in oklab, var(--sand) 68%, white) 0%, var(--cosmo-seafoam) 44%, var(--bg-base) 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -210,7 +232,8 @@ body::after {
 }
 
 a {
-  color: var(--lagoon-deep);
+  color: var(--link-color);
+  background-color: var(--cosmo-blue);
   text-decoration-color: rgba(50, 143, 151, 0.4);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
