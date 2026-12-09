@@ -18,7 +18,7 @@
 }
 
 :root {
-  --sea-ink: #173a40;
+  --sea-ink: oklch(0.325 0.041 210.228); /* #173a40 */
   --sea-ink-soft: #416166;
   --lagoon: #4fb8b2;
   --lagoon-deep: #328f97;
@@ -75,28 +75,30 @@
 }
 
 .dark {
+  --sand: var(--cosmo-light-blue);
+  --sea-ink: var(--primary);
   --cosmo-light-blue: oklch(0.714 0.16 289.356); /* 250 100% 78% */
   --cosmo-blue: oklch(0.591 0.23 282.749); /* 248 100% 68% */
-  --cosmo-dark-blue: 249 85% 45%;
+  --cosmo-dark-blue: oklch(0.416 0.258 272.073); /* 249 85% 45% */
+  --cosmo-seafoam: oklch(0.897 0.08 166.818); /* 155 68% 80% */
   --cosmo-dark-grey: 234 43% 66%;
   --cosmo-navy: 249 89% 38%;
   --cosmo-gold: 40 94% 62%;
   --cosmo-red: 337 100% 62%;
   --cosmo-green: 147 78% 42%;
   --cosmo-orange: 27 100% 65%;
-  --cosmo-seafoam: oklch(0.897 0.08 166.818); /* 155 68% 80% */
+  --bg-base: oklch(0.116 0.034 274.831);
   --surface: rgba(16, 30, 34, 0.8);
   --surface-strong: rgba(15, 27, 31, 0.92);
   --line: rgba(141, 229, 219, 0.18);
   --inset-glint: rgba(194, 247, 238, 0.14);
   --kicker: #b8efe5;
-  --bg-base: oklch(0.116 0.034 274.831);
   --header-bg: rgba(10, 20, 24, 0.8);
   --chip-bg: rgba(13, 28, 32, 0.9);
   --chip-line: rgba(141, 229, 219, 0.24);
-  --link-bg-hover: rgba(24, 44, 49, 0.8);
-  --hero-a: rgba(96, 215, 207, 0.18);
-  --hero-b: rgba(110, 200, 154, 0.12);
+  --link-bg-hover: var(--cosmo-light-blue);
+  --hero-a: oklch(0.312 0.092 283.494);
+  --hero-b: oklch(0.327 0.187 283.373); /* 245 40% 28% */
 
   --background: oklch(0.116 0.0338 275);/* 236 70% 4%; */
   --foreground: oklch(0.868767 0.070468 292.5101); /* 250 100% 90% */
@@ -113,7 +115,7 @@
   --secondary: oklch(0.266 0.115 282.129);
   --secondary-foreground: oklch(0.895 0.0559 292.88);
   --muted: oklch(0.231 0.062 280.453); /* 240 40% 16% */
-  --muted-foreground: oklch(0.714 0.082 287.93); /* 245 40% 72% */
+  --muted-foreground: oklch(64.138% 0.0312 287.639); /* 245 40% 72% */
   --accent: oklch(0.294 0.13 281.593); /* 249 60% 26% */
   --accent-foreground: oklch(0.935 0.034 293.368);
   --destructive: oklch(0.521 0.181 26.183); /* 0 62.8% 45% */
@@ -190,15 +192,14 @@ body,
 
 body {
   margin: 0;
-  /* color: var(--sea-ink); */
-  color: var(--primary);
+  color: var(--sea-ink);
   font-family: var(--font-sans);
   background-color: var(--bg-base);
   background:
-    radial-gradient(1100px 620px at -8% -10%, var(--hero-a), transparent 58%),
-    radial-gradient(1050px 620px at 112% -12%, var(--hero-b), transparent 62%),
-    radial-gradient(720px 380px at 50% 115%, rgba(79, 184, 178, 0.1), transparent 68%),
-    linear-gradient(180deg, color-mix(in oklab, var(--sand) 68%, white) 0%, var(--cosmo-seafoam) 44%, var(--bg-base) 100%);
+    radial-gradient(100px 840px at 139% -86%, var(--hero-a), transparent 58%),
+    radial-gradient(1050px 620px at 141% 60%, var(--hero-b), transparent 62%),
+    radial-gradient(720px 380px at 50% 115%, rgba(84, 79, 184, 0.1), transparent 68%),
+    linear-gradient(180deg, color-mix(in oklab, var(--sand) 4%, rgb(92, 49, 116)) -10%, var(--bg-base) 4%, var(--interior-background) 100%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -212,7 +213,7 @@ body::before {
   z-index: -1;
   opacity: 0.28;
   background:
-    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.8), transparent 34%),
+    radial-gradient(circle at 104% 15%, var(--hero-a), transparent 34%),
     radial-gradient(circle at 78% 26%, rgba(79, 184, 178, 0.2), transparent 42%),
     radial-gradient(circle at 42% 82%, rgba(47, 106, 74, 0.14), transparent 36%);
 }
@@ -240,7 +241,8 @@ a {
 }
 
 a:hover {
-  color: #246f76;
+  background-color: #246f76;
+  background-color: var(--link-bg-hover);
 }
 
 code {
@@ -284,6 +286,38 @@ pre code {
     0 22px 44px rgba(30, 90, 72, 0.1),
     0 6px 18px rgba(23, 58, 64, 0.08);
   backdrop-filter: blur(4px);
+}
+
+.pg {
+  color: var(--color-red-700);
+  background-color: var(--color-yellow-300);
+}
+
+.pb {
+  background-color: var(--color-olive-300);
+  color: oklch(0.48 0.11 120);
+}
+
+.th {
+  color: var(--color-slate-50);
+  background-color: var(--color-slate-700);
+}
+
+.cc {
+  color: var(--color-cyan-200);
+  background-color: var(--color-violet-950);
+}
+
+.ru {
+  color: var(--color-emerald-500);
+  background-color: var(--color-emerald-900);
+}
+
+.tnlr {
+  color: var(--color-taupe-50);
+  /* background-color: var(--color-taupe-500); */
+  background-color: oklch(36.217% 0.0423 84.756);
+  
 }
 
 .feature-card {
