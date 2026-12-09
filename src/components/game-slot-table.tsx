@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from "@/components/ui/checkbox"
 
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
-import { EditIcon, ListTodoIcon, PlusIcon, Trash2Icon } from 'lucide-react'
+import { ListTodoIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import GameBadge from './games/game-badge'
 
 

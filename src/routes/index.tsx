@@ -11,7 +11,6 @@ import { games, gameSlots } from '#/db/schema'
 
 
 const serverLoader = createServerFn({ method: 'GET' }).handler(() => {
-  // return db.query.gameSlots.findMany({})
   return db.select({
     gameSlot: { ...gameSlots },
     game: { 
