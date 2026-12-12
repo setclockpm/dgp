@@ -315,9 +315,12 @@ pre code {
 
 .tnlr {
   color: var(--color-taupe-50);
-  /* background-color: var(--color-taupe-500); */
   background-color: oklch(36.217% 0.0423 84.756);
-  
+}
+
+.bg-expired {
+  background-color: var(--color-mauve-950);
+  color: var(--color-mauve-700);
 }
 
 .feature-card {

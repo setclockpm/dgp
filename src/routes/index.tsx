@@ -51,7 +51,7 @@ function App() {
       <div className='space-y-2'>
         <h1 className='text-2xl font-bold'>Daily Game Plan</h1>
         {gameSlotRows.length > 0 && (
-          <Badge variant="outline">
+          <Badge variant="outline" className='py-2 px-4 rounded-xl font-medium'>
             {totalBookedCount} booked
           </Badge>
         )}

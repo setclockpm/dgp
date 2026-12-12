@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from "@/components/ui/checkbox"
 
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
-import { ListTodoIcon, PlusIcon, Trash2Icon } from 'lucide-react'
+import { ListTodoIcon, PlusIcon } from 'lucide-react'
 import GameBadge from './games/game-badge'
 
 
@@ -54,10 +54,10 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
         const newSelected = new Set(selectedRows)
 
         if (isChecked) {
-            row.classList.add('bg-muted')
+            row.classList.add('bg-expired')
             newSelected.add(id)
         } else {
-            row.classList.remove('bg-muted')
+            row.classList.remove('bg-expired')
             newSelected.delete(id)
         }
         setSelectedRows(newSelected)
@@ -107,8 +107,8 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
             </TableHeader>
             <TableBody>
                 {gameSlots.map((slot, idx) => (
-                    <TableRow key={slot.id} ref={(el) => { (slotRef.current[idx] as HTMLTableRowElement | null) = el } }>
-                        <TableCell>
+                    <TableRow key={slot.id} ref={(el) => { (slotRef.current[idx] as HTMLTableRowElement | null) = el } } className='font-semibold'>
+                        <TableCell className='p-4'>
                             <Checkbox 
                                 id={`slot-${slot.id}-checkbox`} 
                                 name={`slot-${slot.id}-checkbox`} 
@@ -117,21 +117,21 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
                                     handleSelectRow(slot.id, idx, !!isChecked)
                                 } />
                         </TableCell>
-                        <TableCell>{toLocalTimeString(slot.scheduledTime)}</TableCell>
-                        <TableCell><GameBadge gameAbbrev={slot.gameAbbrev ?? ''} /></TableCell>
-                        <TableCell className='text-center'>{slot.numGuests}</TableCell>
-                        <TableCell>{slot.gameStatusId}</TableCell>
-                        <TableCell>{slot.guestStatusId}</TableCell>
-                        <TableCell>{slot.gameGuideId}</TableCell>
-                        <TableCell>{slot.guestNotes}</TableCell>
-                        <TableCell>{slot.shiftNotes}</TableCell>
-                        <TableCell>{slot.giveawayId}</TableCell>
-                        <TableCell>{slot.seApCallNotes}</TableCell>
-                        <TableCell>{slot.textSent ? 'Yes' : 'No'}</TableCell>
-                        <TableCell>{slot.seApCall ? 'Yes' : 'No'}</TableCell>
-                        <TableCell>{slot.seApCallNotes}</TableCell>
-                        <TableCell>{slot.replays}</TableCell>
-                        <TableCell>$0.00</TableCell>
+                        <TableCell className='p-4'>{toLocalTimeString(slot.scheduledTime)}</TableCell>
+                        <TableCell className='p-4'><GameBadge gameAbbrev={slot.gameAbbrev ?? ''} /></TableCell>
+                        <TableCell className='p-4 text-center'>{slot.numGuests}</TableCell>
+                        <TableCell className='p-4'>{slot.gameStatusId}</TableCell>
+                        <TableCell className='p-4'>{slot.guestStatusId}</TableCell>
+                        <TableCell className='p-4'>{slot.gameGuideId}</TableCell>
+                        <TableCell className='p-4'>{slot.guestNotes}</TableCell>
+                        <TableCell className='p-4'>{slot.shiftNotes}</TableCell>
+                        <TableCell className='p-4'>{slot.giveawayId}</TableCell>
+                        <TableCell className='p-4'>{slot.seApCallNotes}</TableCell>
+                        <TableCell className='p-4'>{slot.textSent ? 'Yes' : 'No'}</TableCell>
+                        <TableCell className='p-4'>{slot.seApCall ? 'Yes' : 'No'}</TableCell>
+                        <TableCell className='p-4'>{slot.seApCallNotes}</TableCell>
+                        <TableCell className='p-4'>{slot.replays}</TableCell>
+                        <TableCell className='p-4'>$0.00</TableCell>
                     </TableRow>
                 ))}
             </TableBody>
