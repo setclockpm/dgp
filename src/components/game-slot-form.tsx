@@ -28,8 +28,10 @@ const addGameSlot = createServerFn({ method: 'POST' }).inputValidator(z.object({
 export function GameSlotForm({ games }: { games: Array<{ id: number, name: string, abbrev: string }> }) {
     const timeRef = useRef<HTMLInputElement>(null);
     const dateRef = useRef<HTMLInputElement>(null);
-    const gameRef = useRef<HTMLButtonElement>(null);
+
+    const [gameChoice, setGameChoice] = useState(games[0]?.id.toString());
     const [isLoading, setIsLoading] = useState(false);
+
     const addGameSlotFn = useServerFn(addGameSlot)
 
 
@@ -37,11 +39,12 @@ export function GameSlotForm({ games }: { games: Array<{ id: number, name: strin
         e.preventDefault()
         const gameScheduledTime = timeRef.current?.value;
         const inputtedDate = dateRef.current?.value;
-        const gameId = gameRef.current?.value;
-
+        const gameId = gameChoice;
+       
         if (!gameScheduledTime || !inputtedDate || !gameId) return;
 
-        const formattedScheduledTime = inputtedDate.split('T')[0] + 'T' + gameScheduledTime + '.000Z';
+        const correctedDate = new Date(Date.parse(inputtedDate));
+        const formattedScheduledTime = correctedDate.toISOString().split('T')[0] + 'T' + gameScheduledTime + '.000Z';
 
         setIsLoading(true)
         await addGameSlotFn({ data: { scheduledTime: formattedScheduledTime, gameId: parseInt(gameId) } })
@@ -54,6 +57,31 @@ export function GameSlotForm({ games }: { games: Array<{ id: number, name: strin
             <DatePickerWithIcon ref={dateRef} label='Daily Game Plan Date'/>
         </div>
         
+        <div className='w-full pb-8 pt-4'>
+            <div className='flex w-full flex-col gap-2 mb-2'>
+                <Label htmlFor='game-id' className='px-1'>
+                    Select Game
+                </Label>
+            </div>
+            <RadioGroup value={gameChoice} onValueChange={(value) => setGameChoice(value)} className="w-full md:grid-cols-2 gap-x-8 gap-y-4" aria-label="Select a game">
+                {
+                    games.map((game) => (
+                        <FieldLabel className={game.abbrev.toLowerCase()} key={game.id} htmlFor={game.abbrev}>
+                            <Field orientation="horizontal">
+                                <FieldContent>
+                                    <FieldTitle>{game.abbrev}</FieldTitle>
+                                    <FieldDescription>
+                                        {game.name}
+                                    </FieldDescription>
+                                </FieldContent>
+                                <RadioGroupItem key={game.id} value={game.id.toString()} id={game.abbrev} />
+                            </Field>
+                        </FieldLabel>
+                    ))
+                }
+            </RadioGroup>
+        </div>
+
         <TimeInputWithIcon ref={timeRef} label="Game Start Time for Slot" />
         <div className='flex flex-col gap-2 justify-end'>
             <Button type="submit" disabled={isLoading}>
@@ -61,31 +89,6 @@ export function GameSlotForm({ games }: { games: Array<{ id: number, name: strin
                     <PlusIcon /> Create Game Slot
                 </LoadingSwap>
             </Button>
-        </div>
-        
-        <div className='w-full pb-8 pt-4 mt-2'>
-            <div className='flex w-full flex-col gap-2 mb-2'>
-                <Label htmlFor='game-id' className='px-1'>
-                    Select Game
-                </Label>
-            </div>
-            <RadioGroup defaultValue="1" className="w-full md:grid-cols-2 gap-x-8 gap-y-4" aria-label="Select a game">
-                    {
-                        games.map((game) => (
-                            <FieldLabel className={game.abbrev.toLowerCase()} key={game.id} htmlFor={game.abbrev}>
-                                <Field orientation="horizontal">
-                                    <FieldContent>
-                                        <FieldTitle>{game.abbrev}</FieldTitle>
-                                        <FieldDescription>
-                                            {game.name}
-                                        </FieldDescription>
-                                    </FieldContent>
-                                    <RadioGroupItem value={game.id.toString()} id={game.abbrev} ref={gameRef} />
-                                </Field>
-                            </FieldLabel>
-                        ))
-                    }
-                </RadioGroup>
         </div>        
     </form>
 }
