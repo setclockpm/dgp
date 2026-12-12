@@ -35,8 +35,8 @@ export default function GameBadge({ gameAbbrev }: { gameAbbrev: string }) {
         TH: {
             bg: 'bg-slate-50',
             text: 'text-slate-700',
-            darkBg: 'dark:bg-slate-300',
-            darkText: 'dark:text-zinc-700',
+            darkBg: 'dark:bg-slate-700',
+            darkText: 'dark:text-slate-50',
         }
     }
 

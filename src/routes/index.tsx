@@ -1,6 +1,6 @@
 // src/routes/index.tsx
 import { db } from '@/db'
-import { eq, getTableColumns } from 'drizzle-orm'
+import { eq,gte } from 'drizzle-orm'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +10,16 @@ import { GameSlotTable } from '@/components/game-slot-table'
 import { games, gameSlots } from '#/db/schema'
 
 
+function localDate() {
+  const utcDate = new Date();
+  const todaysDate = new Date(
+    utcDate.getTime() - utcDate.getTimezoneOffset() * 60 * 1000
+  );
+  
+  const beginningOfDay = todaysDate.toISOString().split('T')[0] + 'T' + '00:00:00.000Z';
+  return new Date(beginningOfDay)
+}
+
 const serverLoader = createServerFn({ method: 'GET' }).handler(() => {
   return db.select({
     gameSlot: { ...gameSlots },
@@ -17,7 +27,7 @@ const serverLoader = createServerFn({ method: 'GET' }).handler(() => {
       gameName: games.name,
       gameAbbrev: games.abbrev,
     }
-  }).from(gameSlots).innerJoin(games, eq(gameSlots.gameId, games.id))
+  }).from(gameSlots).innerJoin(games, eq(gameSlots.gameId, games.id)).orderBy(gameSlots.scheduledTime).where(gte(gameSlots.scheduledTime, localDate()))
 })
 
 export const Route = createFileRoute('/')({

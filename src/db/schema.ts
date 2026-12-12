@@ -1,4 +1,4 @@
-import { pgTable, boolean, numeric, smallint, serial, text, timestamp, varchar, integer ,uuid,} from 'drizzle-orm/pg-core'
+import { pgTable, boolean, numeric, smallint, serial, text, timestamp, varchar, integer ,uuid, unique } from 'drizzle-orm/pg-core'
 
 export const gameSlots = pgTable('gameSlots', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -22,7 +22,9 @@ export const gameSlots = pgTable('gameSlots', {
     .notNull()
     .$onUpdate(() => new Date()),
 
-})
+}, (t) => [
+  unique('uniq_game_time').on(t.scheduledTime, t.gameId)
+])
 
 export const games = pgTable('games', {
   id: serial().primaryKey(),
