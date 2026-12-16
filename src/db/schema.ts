@@ -2,7 +2,7 @@ import { pgTable, boolean, numeric, smallint, serial, text, timestamp, varchar, 
 
 export const gameSlots = pgTable('gameSlots', {
   id: uuid('id').primaryKey().defaultRandom(),
-  gameSlotStatusId: integer('game_slot_status_id').references(() => gameSlotStatuses.id).default(1),
+  isComplete: boolean('is_complete').default(false),
   scheduledTime: timestamp('scheduled_time').defaultNow(),
   numGuests: smallint('num_guests'),
   gameId: integer("game_id").references(() => games.id),
@@ -39,11 +39,6 @@ export const gameStatuses = pgTable('gameStatuses', {
 })
 
 export const guestStatuses = pgTable('guestStatuses', {
-  id: serial().primaryKey(),
-  name: varchar('name', { length: 255 }).notNull(),
-})
-
-export const gameSlotStatuses = pgTable('gameSlotStatuses', {
   id: serial().primaryKey(),
   name: varchar('name', { length: 255 }).notNull(),
 })

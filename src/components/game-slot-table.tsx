@@ -1,14 +1,14 @@
 import { useState, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
-import { format } from "date-fns"
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from "@/components/ui/checkbox"
-
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
 import { ListTodoIcon, PlusIcon } from 'lucide-react'
-import GameBadge from './games/game-badge'
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
+import { format } from "date-fns"
+import { GameSlotRow } from './game-slot-row'
+
+
 
 
 function toLocalTimeString(date: Date | null) {
@@ -22,7 +22,7 @@ function toLocalTimeString(date: Date | null) {
 
 export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
         id: string
-        gameSlotStatusId: number | null
+        isComplete: boolean | null
         scheduledTime: Date | null
         gameId: number | null
         numGuests: number | null
@@ -47,6 +47,7 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
         new Set(["1"])
     )
     const slotRef = useRef<HTMLTableRowElement[]>([]);
+
 
 
     const handleSelectRow = (id: string, idx: number, isChecked: boolean) => {
@@ -107,34 +108,11 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
             </TableHeader>
             <TableBody>
                 {gameSlots.map((slot, idx) => (
-                    <TableRow key={slot.id} ref={(el) => { (slotRef.current[idx] as HTMLTableRowElement | null) = el } } className='font-semibold'>
-                        <TableCell className='p-4'>
-                            <Checkbox 
-                                id={`slot-${slot.id}-checkbox`} 
-                                name={`slot-${slot.id}-checkbox`} 
-                                checked={selectedRows.has(slot.id)} 
-                                onCheckedChange={(isChecked) =>
-                                    handleSelectRow(slot.id, idx, !!isChecked)
-                                } />
-                        </TableCell>
-                        <TableCell className='p-4'>{toLocalTimeString(slot.scheduledTime)}</TableCell>
-                        <TableCell className='p-4'><GameBadge gameAbbrev={slot.gameAbbrev ?? ''} /></TableCell>
-                        <TableCell className='p-4 text-center'>{slot.numGuests}</TableCell>
-                        <TableCell className='p-4'>{slot.gameStatusId}</TableCell>
-                        <TableCell className='p-4'>{slot.guestStatusId}</TableCell>
-                        <TableCell className='p-4'>{slot.gameGuideId}</TableCell>
-                        <TableCell className='p-4'>{slot.guestNotes}</TableCell>
-                        <TableCell className='p-4'>{slot.shiftNotes}</TableCell>
-                        <TableCell className='p-4'>{slot.giveawayId}</TableCell>
-                        <TableCell className='p-4'>{slot.seApCallNotes}</TableCell>
-                        <TableCell className='p-4'>{slot.textSent ? 'Yes' : 'No'}</TableCell>
-                        <TableCell className='p-4'>{slot.seApCall ? 'Yes' : 'No'}</TableCell>
-                        <TableCell className='p-4'>{slot.seApCallNotes}</TableCell>
-                        <TableCell className='p-4'>{slot.replays}</TableCell>
-                        <TableCell className='p-4'>$0.00</TableCell>
-                    </TableRow>
+                    <GameSlotRow key={slot.id} slot={slot} idx={idx} isComplete={!!slot.isComplete} />
                 ))}
             </TableBody>
         </Table>
     )
 }
+
+
