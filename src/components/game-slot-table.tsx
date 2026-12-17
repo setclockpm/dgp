@@ -1,24 +1,12 @@
-import { useState, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
 
 import { ListTodoIcon, PlusIcon } from 'lucide-react'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
-import { format } from "date-fns"
 import { GameSlotRow } from './game-slot-row'
 
 
-
-
-function toLocalTimeString(date: Date | null) {
-  if (!date) return ''
-  const dateLocal = new Date(date);
-  const newDate = new Date(
-    dateLocal.getTime() + dateLocal.getTimezoneOffset() * 60 * 1000
-  );
-  return format(newDate, 'p')
-}
 
 export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
         id: string
@@ -40,30 +28,9 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
         updatedAt: Date
         gameName: string | null
         gameAbbrev: string | null
+        gameStatusName: string | null
     }>,
 }) {
-
-    const [selectedRows, setSelectedRows] = useState<Set<string>>(
-        new Set(["1"])
-    )
-    const slotRef = useRef<HTMLTableRowElement[]>([]);
-
-
-
-    const handleSelectRow = (id: string, idx: number, isChecked: boolean) => {
-        const row = slotRef.current[idx];
-        const newSelected = new Set(selectedRows)
-
-        if (isChecked) {
-            row.classList.add('bg-expired')
-            newSelected.add(id)
-        } else {
-            row.classList.remove('bg-expired')
-            newSelected.delete(id)
-        }
-        setSelectedRows(newSelected)
-        console.log(`Selected row with ID: ${id}`);
-    }
 
 
     if (gameSlots.length === 0) {
@@ -108,7 +75,7 @@ export function GameSlotTable({ gameSlots }: { gameSlots: Array<{
             </TableHeader>
             <TableBody>
                 {gameSlots.map((slot, idx) => (
-                    <GameSlotRow key={slot.id} slot={slot} idx={idx} isComplete={!!slot.isComplete} />
+                    <GameSlotRow key={slot.id} slot={slot} idx={idx} isComplete={!!slot.isComplete} textSent={!!slot.textSent} seApCall={!!slot.seApCall} />
                 ))}
             </TableBody>
         </Table>

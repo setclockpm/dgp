@@ -40,7 +40,7 @@ export const gameStatuses = pgTable('gameStatuses', {
 
 export const guestStatuses = pgTable('guestStatuses', {
   id: serial().primaryKey(),
-  name: varchar('name', { length: 255 }).notNull(),
+  name: varchar('name', { length: 64 }).notNull(),
 })
 
 export const giveawayTypes = pgTable('giveawayTypes', {

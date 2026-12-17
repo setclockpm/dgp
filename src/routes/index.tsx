@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PlusIcon } from 'lucide-react'
 import { GameSlotTable } from '@/components/game-slot-table'
-import { games, gameSlots } from '#/db/schema'
+import { games, gameSlots, gameStatuses } from '#/db/schema'
 
 
 function localDate() {
@@ -26,8 +26,14 @@ const serverLoader = createServerFn({ method: 'GET' }).handler(() => {
     game: { 
       gameName: games.name,
       gameAbbrev: games.abbrev,
+    },
+    gameStatus: {
+      gameStatusName: gameStatuses.name,
     }
-  }).from(gameSlots).innerJoin(games, eq(gameSlots.gameId, games.id)).orderBy(gameSlots.scheduledTime).where(gte(gameSlots.scheduledTime, localDate()))
+  }).from(gameSlots)
+    .innerJoin(games, eq(gameSlots.gameId, games.id)).innerJoin(gameStatuses, eq(gameSlots.gameStatusId, gameStatuses.id))
+    .orderBy(gameSlots.scheduledTime)
+    .where(gte(gameSlots.scheduledTime, localDate()))
 })
 
 export const Route = createFileRoute('/')({
@@ -41,7 +47,7 @@ export const Route = createFileRoute('/')({
 })
 
 function App() {
-  const gameSlotRows = Route.useLoaderData().map((row) => ({ ...row.game, ...row.gameSlot }))
+  const gameSlotRows = Route.useLoaderData().map((row) => ({ ...row.game, ...row.gameStatus, ...row.gameSlot }))
   const bookedGameSlots = gameSlotRows.filter((slot) => isBooked(slot.gameStatusId))
   const totalBookedCount = bookedGameSlots.length
 
